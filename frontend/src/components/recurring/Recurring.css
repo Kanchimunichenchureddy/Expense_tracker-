@@ -1,0 +1,130 @@
+/* =========================================================================
+   RECURRING EXPENSES
+   ========================================================================= */
+
+/* -------------------------------- Job log ------------------------------- */
+.job-log {
+    padding: 14px 16px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--radius);
+}
+
+.job-log-head {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+.job-log ul {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 8px;
+}
+
+.job-log-item {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.job-log-item::before {
+    content: "•";
+    margin-right: 8px;
+    color: var(--text-subtle);
+}
+
+/* ------------------------------- Rule cards ----------------------------- */
+.rule-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 14px;
+}
+
+.rule-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xs);
+}
+
+.rule-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.rule-id {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.rule-name {
+    font-size: 14.5px;
+    font-weight: 700;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.rule-day {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11.5px;
+    color: var(--text-subtle);
+}
+
+.rule-amount {
+    font-size: 15px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    color: var(--expense);
+}
+
+.rule-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 10px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--text-subtle);
+}
+
+.rule-meta strong {
+    color: var(--text);
+    font-weight: 600;
+}
+
+.rule-card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.rule-last {
+    font-size: 11.5px;
+    color: var(--text-subtle);
+}
+
+.rule-last strong {
+    color: var(--text);
+    font-weight: 600;
+}

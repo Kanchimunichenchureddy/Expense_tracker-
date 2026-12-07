@@ -1,0 +1,165 @@
+/* =========================================================================
+   BUDGETS
+   ========================================================================= */
+
+.month-picker {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.month-input {
+    width: 170px;
+    height: 38px;
+    font-weight: 600;
+}
+
+/* ------------------------------ Budget cards ---------------------------- */
+.budget-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 14px;
+}
+
+.budget-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--income);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xs);
+}
+
+.budget-card.warning {
+    border-top-color: var(--warning);
+}
+
+.budget-card.exceeded {
+    border-top-color: var(--expense);
+}
+
+.budget-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.budget-card-id {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    min-width: 0;
+}
+
+.budget-cat-name {
+    font-size: 14.5px;
+    font-weight: 700;
+}
+
+.budget-status.healthy {
+    background-color: var(--income-soft);
+    color: var(--income);
+}
+
+.budget-status.warning {
+    background-color: var(--warning-soft);
+    color: var(--warning);
+}
+
+.budget-status.exceeded {
+    background-color: var(--expense-soft);
+    color: var(--expense);
+}
+
+.budget-delete {
+    flex: 0 0 auto;
+    width: 32px;
+    height: 32px;
+    border-color: transparent;
+    background-color: transparent;
+}
+
+.budget-delete:hover {
+    background-color: var(--expense-soft);
+    border-color: transparent;
+    color: var(--expense);
+}
+
+.budget-figures {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.budget-spent {
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+}
+
+.budget-of {
+    font-size: 12.5px;
+    color: var(--text-muted);
+}
+
+.budget-progress {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.budget-track {
+    flex: 1;
+    height: 8px;
+    border-radius: 999px;
+    background-color: var(--surface-3);
+    overflow: hidden;
+}
+
+.budget-fill {
+    height: 100%;
+    border-radius: 999px;
+    background-color: var(--income);
+    transition: width 0.4s ease;
+}
+
+.budget-fill.warning {
+    background-color: var(--warning);
+}
+
+.budget-fill.exceeded {
+    background-color: var(--expense);
+}
+
+.budget-percent {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+    min-width: 36px;
+    text-align: right;
+}
+
+.budget-foot {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+}
+
+@media (max-width: 600px) {
+    .month-input {
+        width: 100%;
+    }
+
+    .month-picker {
+        width: 100%;
+    }
+}

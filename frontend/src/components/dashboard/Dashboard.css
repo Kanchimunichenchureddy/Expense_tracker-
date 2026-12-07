@@ -1,0 +1,296 @@
+/* =========================================================================
+   DASHBOARD
+   ========================================================================= */
+
+.dash-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 16px;
+    align-items: start;
+}
+
+.dash-panel {
+    overflow: hidden;
+}
+
+/* ------------------------------ Cash flow chart ------------------------- */
+.flow-chart {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    height: 168px;
+    padding: 8px 4px 0;
+}
+
+.flow-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    flex: 1;
+    height: 100%;
+    min-width: 0;
+}
+
+.flow-bars {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 5px;
+    width: 100%;
+    height: 130px;
+}
+
+.flow-bar {
+    width: 14px;
+    max-width: 22px;
+    border-radius: 6px 6px 3px 3px;
+    transition: height 0.35s ease;
+}
+
+.flow-bar.income {
+    background: linear-gradient(180deg, var(--income), rgba(13, 155, 108, 0.55));
+}
+
+.flow-bar.expense {
+    background: linear-gradient(180deg, var(--expense), rgba(220, 38, 38, 0.55));
+}
+
+.flow-month {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--text-muted);
+    line-height: 1.1;
+}
+
+.flow-month small {
+    font-size: 9.5px;
+    font-weight: 600;
+    color: var(--text-subtle);
+}
+
+.chart-legend {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.legend-dot.income {
+    background-color: var(--income);
+}
+
+.legend-dot.expense {
+    background-color: var(--expense);
+}
+
+/* ----------------------------- Account list ----------------------------- */
+.dash-account-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.dash-account {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background-color: var(--surface-2);
+}
+
+.dash-account-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background-color: var(--accent-soft);
+    color: var(--accent);
+}
+
+.dash-account-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.35;
+}
+
+.dash-account-name {
+    font-size: 13.5px;
+    font-weight: 600;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.dash-account-type {
+    font-size: 11px;
+    text-transform: capitalize;
+    color: var(--text-subtle);
+}
+
+.dash-account-balance {
+    margin-left: auto;
+    font-size: 13.5px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+/* --------------------------- Category meters ---------------------------- */
+.cat-meter-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.cat-meter {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.cat-meter-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+}
+
+.cat-meter-name {
+    font-weight: 600;
+}
+
+.cat-meter-amount {
+    color: var(--expense);
+    font-variant-numeric: tabular-nums;
+}
+
+.cat-meter-track {
+    height: 7px;
+    border-radius: 999px;
+    background-color: var(--surface-3);
+    overflow: hidden;
+}
+
+.cat-meter-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--expense), #f97362);
+    transition: width 0.4s ease;
+}
+
+/* --------------------------- Transaction list --------------------------- */
+.txn-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.txn-row {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.txn-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.txn-row:first-child {
+    padding-top: 0;
+}
+
+.txn-mark {
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.txn-mark.income {
+    background-color: var(--income-soft);
+    color: var(--income);
+}
+
+.txn-mark.expense {
+    background-color: var(--expense-soft);
+    color: var(--expense);
+}
+
+.txn-main {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.35;
+}
+
+.txn-name {
+    font-size: 13.5px;
+    font-weight: 600;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.txn-meta {
+    font-size: 11.5px;
+    color: var(--text-subtle);
+}
+
+.txn-amount {
+    margin-left: auto;
+    font-size: 13.5px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.txn-amount.income {
+    color: var(--income);
+}
+
+.txn-amount.expense {
+    color: var(--expense);
+}
+
+/* ------------------------------- Responsive ----------------------------- */
+@media (max-width: 1080px) {
+    .dash-grid {
+        grid-template-columns: 1fr;
+    }
+}

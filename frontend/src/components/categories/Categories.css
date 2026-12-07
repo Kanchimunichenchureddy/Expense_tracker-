@@ -1,0 +1,154 @@
+/* =========================================================================
+   INCOME & EXPENSES
+   Shared page, card, form and button styles live in styles/ui.css.
+   ========================================================================= */
+
+/* ------------------------------- Entry list ----------------------------- */
+.entry-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.entry-row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-left: 3px solid transparent;
+    border-radius: var(--radius-sm);
+    background-color: var(--surface);
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.entry-row:hover {
+    background-color: var(--surface-2);
+}
+
+.entry-row.income {
+    border-left-color: var(--income);
+}
+
+.entry-row.expense {
+    border-left-color: var(--expense);
+}
+
+/* Highlights the entry that is currently open in the edit form */
+.entry-row.editing {
+    border-color: var(--accent);
+    background-color: var(--accent-soft);
+}
+
+.entry-mark {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.entry-mark.income {
+    background-color: var(--income-soft);
+    color: var(--income);
+}
+
+.entry-mark.expense {
+    background-color: var(--expense-soft);
+    color: var(--expense);
+}
+
+.entry-main {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+}
+
+.entry-title-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.entry-name {
+    font-size: 14px;
+    font-weight: 600;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.entry-note {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.entry-meta {
+    font-size: 11.5px;
+    color: var(--text-subtle);
+}
+
+.entry-amount {
+    font-size: 14px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.entry-amount.income {
+    color: var(--income);
+}
+
+.entry-amount.expense {
+    color: var(--expense);
+}
+
+.entry-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.list-limit-note {
+    margin: 14px 0 0;
+    font-size: 12.5px;
+    color: var(--text-subtle);
+    text-align: center;
+}
+
+/* ------------------------------- Responsive ----------------------------- */
+@media (max-width: 720px) {
+    .entry-row {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        grid-template-areas:
+            "mark main amount"
+            "actions actions actions";
+        row-gap: 10px;
+    }
+
+    .entry-mark {
+        grid-area: mark;
+    }
+
+    .entry-main {
+        grid-area: main;
+    }
+
+    .entry-amount {
+        grid-area: amount;
+    }
+
+    .entry-actions {
+        grid-area: actions;
+        justify-content: flex-end;
+    }
+}
